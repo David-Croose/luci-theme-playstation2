@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS2 Startup - ThreeJS</title>
+<style>
+	html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #01030f; overflow: hidden; }
+	canvas { display: block; }
+	#error { position: fixed; left: 1rem; top: 1rem; color: #f66; font: 14px monospace; white-space: pre-wrap; z-index: 99; }
+</style>
+</head>
+<body>
+<div id="error"></div>
+<script src="./three.min.js"></script>
+<script src="./TweenMax.min.js"></script>
+<script src="./TrailRenderer.js"></script>
+<script src="./ps2-boot.js"></script>
+<script>
+(function () {
+	var canvas = document.createElement('canvas');
+	document.body.appendChild(canvas);
+	try {
+		PS2Boot.start(canvas, {
+			onError: function (message) { document.getElementById('error').textContent = message; }
+		});
+	} catch (e) {
+		document.getElementById('error').textContent = String(e && e.message || e);
+	}
+})();
+</script>
+</body>
+</html>
